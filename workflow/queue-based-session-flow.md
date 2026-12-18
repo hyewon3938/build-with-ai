@@ -96,4 +96,4 @@ random-ai-companion에서는 기획할 때마다 설계 문서에 세션 표를 
 
 이 글을 메타 repo에 둔 것은 다루는 문제가 random-ai-companion의 세션 표보다 AI 세션 여러 개가 이어서 일할 때 순서와 조건을 어디에 두느냐에 가깝기 때문이다. 9/19에 다른 프로젝트 3곳에 같은 흐름을 넣을 때 스킬에 더한 프로젝트별 예외는 자동 배포와 main 푸시 제한 2가지였다.
 
-문서마다의 역할과 owner는 [design-build-skills.md](design-build-skills.md)에, 스킬마다의 단계 그림은 [skills-overview.md](skills-overview.md)에 있다. 9/19에 `/design`을 대기열 반영 스킬로 바꾸면서 계획서 템플릿은 쓰는 곳이 없어 지웠고, `/build`는 전에 만든 계획서가 남아 있을 때만 그 계획서로 진행한다.
+문서마다의 역할과 owner는 [design-build-skills.md](design-build-skills.md)에, 스킬마다의 단계 그림은 [skills-overview.md](skills-overview.md)에 있다. 9/19에 `/design`을 대기열 반영 스킬로 바꾸면서 계획서 템플릿은 쓰는 곳이 없어 지웠고, 계획서로 진행하는 `/build` 경로도 남은 계획서가 없어진 12/17에 뺐다.

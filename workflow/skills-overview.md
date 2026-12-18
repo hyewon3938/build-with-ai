@@ -2,6 +2,8 @@
 
 Claude Code 기반 개인 작업에서 기능 하나를 기획하고 구현하고 배포한 뒤 확인하기까지 쓰는 스킬의 단계 흐름을 다이어그램으로 정리한 문서. 각 스킬이 무엇을 입력으로 받아 어떤 산출물을 남기는지 한눈에 보기 위해 만들었다.
 
+> 2026-12-18 기준으로 쓴 글이다. 그 뒤에 스킬을 고쳐도 이 글은 따라 고치지 않으므로, 현재 절차는 `plugin/skills/<이름>/SKILL.md`에서 확인한다.
+
 스킬의 원본은 이 repo의 [`plugin/skills/`](../plugin/)에 있고, `~/.claude/skills/`는 그 심링크다 (bare 이름 유지 + git 버전 관리). 원본 파일은 `plugin/skills/<이름>/SKILL.md`다.
 
 | 스킬 | 하는 일 |
@@ -125,7 +127,7 @@ graph LR
     CK --> WT["이름 붙인 worktree<br/>LOCAL 파일 링크<br/>행 상태 진행 중"]
     WT --> IMP["구현<br/>독립 단위 worker 병렬<br/>정적 검사 · 테스트"]
     IMP --> DOCU[("커밋되는 문서<br/>ADR · domains · features<br/>history · design-notebook")]
-    DOCU --> R["리뷰<br/>opus: /review-code<br/>sonnet: opus 서브에이전트"]
+    DOCU --> R["리뷰<br/>opus 이상: /review-code<br/>그 아래: opus 서브에이전트"]
     R --> PR["PR 생성 → CI 확인<br/>gh pr checks --watch"]
     PR --> MG{"머지 전 확인 칸"}
     MG -->|차 있음| STOP(["PR에서 멈춤<br/>사람 확인 뒤 /build 세션"])
@@ -151,8 +153,8 @@ graph LR
 
 - *시작 전 확인*: 여는 날짜, 선행 세션, 파일 겹침, 모델을 본다. 파일 겹침은 열린 PR의 파일과 다른 worktree에서 고치고 있는 파일을 함께 본다. 모델이 행과 다르면 멈추고 지금 모델로 계속할지 묻는다.
 - *worktree*: 커밋하는 세션은 `.claude/worktrees/` 아래 이름 붙인 worktree에서 하고, 메인 체크아웃은 base 브랜치에 둔 채 기획, 배포, 확인처럼 커밋하지 않는 일에 쓴다. 커밋하지 않는 LOCAL 파일은 worktree 안에서도 메인 체크아웃의 원본을 절대 경로로 읽고 고친다.
-- *커밋되는 문서*: worktree 세션은 base 브랜치를 체크아웃할 수 없어서, ADR, domains 본문, features, project-history, 설계 노트를 머지 전에 PR 브랜치에 넣는다. 기능을 없앤 PR은 없앤 이름으로 features, domains, README를 grep해 남은 흔적을 지운다.
-- *리뷰*: opus 세션은 `/review-code`를 부르고, sonnet 세션은 opus 서브에이전트에 같은 절차로 리뷰를 맡긴다. 보안 감사는 바뀐 파일을 다시 읽으며 세션이 항상 직접 하고, 리뷰에서 나온 것은 같은 브랜치에서 고치거나 안 고친 까닭을 PR 본문에 적는다.
+- *커밋되는 문서*: worktree 세션은 base 브랜치를 체크아웃할 수 없어서, ADR, domains 본문, 설계 노트를 머지 전에 PR 브랜치에 넣는다. 기능을 없앤 PR은 없앤 이름으로 docs와 README를 grep해 남은 흔적을 지운다.
+- *리뷰*: opus 이상 세션은 `/review-code`를 부르고, sonnet이나 haiku 세션은 opus 서브에이전트에 같은 절차로 리뷰를 맡긴다. 보안 감사는 바뀐 파일을 다시 읽으며 세션이 항상 직접 하고, 리뷰에서 나온 것은 같은 브랜치에서 고치거나 안 고친 까닭을 PR 본문에 적는다.
 - *CI 확인과 머지*: `gh pr checks --watch`로 CI 통과를 확인한 뒤에 머지한다. 머지 전 확인 칸이 차 있으면 PR에서 멈추고, 사람이 확인을 마친 뒤 `/build <세션>`을 다시 부르면 CI 확인부터 이어서 머지한다.
 - *자율 진행*: 대기열 「지금」 절에 자율 진행 불릿이 있으면 시작 전 확인, 모델, 머지 전 확인에서 묻는 대신 「자율 진행」 절대로 세션을 건너뛰거나 가정하고 아침에 확인할 것 목록에 적으며, 줄 표의 다음 세션을 같은 대화에서 이어 연다. 운영 DB 변경, force-push, 배포, 외부 발송 앞에서만 멈춘다.
 - *마무리*: worktree와 브랜치를 지우고, 대기열 행을 배포 대기 표로 옮기고, 행의 배포 뒤 확인 칸이 차 있거나 세션 중에 운영에서 볼 것이 생겼으면 `LOCAL-TRACK.md`에 묶음을 만든다. 같은 배포 묶음의 세션이 모두 배포 대기 표에 있으면 `/deploy` 차례라고 알린다.
@@ -214,7 +216,7 @@ graph LR
     CV --> CM[("CLAUDE.md")]
     CM --> DOCS[("문서 체계 초기화<br/>features · design-notebook · adr<br/>history · _personal<br/>.gitignore에 LOCAL-*.md")]
     DOCS --> DK["Docker<br/>해당 시"]
-    DK --> SK["스킬 확인<br/>design · next · build · deploy · track<br/>writing · review-code · orchestrate"]
+    DK --> SK["스킬 확인<br/>design · next · build · deploy · track<br/>writing · slack-feedback · review-code · orchestrate"]
     SK --> CP3{{"체크포인트 3<br/>원격·비가역 작업 직전"}}
     CP3 --> RMT["브랜치·main default<br/>라벨 · 초기 이슈<br/>원격 반영"]
     RMT --> O(["워크플로우 안내"])
@@ -232,10 +234,10 @@ graph LR
 
 **핵심 산출물**
 
-- 문서 세트 규모 판단 — 실험·일회성이면 최소 세트(`CLAUDE.md` + `conventions.md`), 지속 개발이면 대기열 파일 자리와 features, design-notebook, adr, project-history까지, 도메인 분리가 뚜렷하면 `docs/domains/`까지. 오버엔지니어링 경계.
+- 문서 세트 규모 판단 — 실험·일회성이면 최소 세트(`CLAUDE.md` + `conventions.md`), 지속 개발이면 대기열 파일 자리와 design-notebook, adr까지, 도메인 분리가 뚜렷하면 `docs/domains/`까지. 오버엔지니어링 경계.
 - `docs/conventions.md` — 네이밍·커밋·보안·테스트 원칙 + 리팩토링 기준
 - `CLAUDE.md` — Claude 작업 규칙 (커밋 단위, 보안, 테스트 등)
-- 문서 체계 초기화 — `features.md` 골격 · `design-notebook/` · `docs/adr/`(README·template·0001) · `project-history.md` · `docs/_personal/`(+`.gitignore`) · `.gitignore`의 `LOCAL-*.md`. 대기열 파일 `LOCAL-SESSIONS.md`와 확인 목록 `LOCAL-TRACK.md`는 첫 `/design`과 첫 `/build` 마무리가 만든다.
+- 문서 체계 초기화 — `docs/README.md`(현황 문서와 기록 문서 구분) · `design-notebook/` · `docs/adr/`(README·template·0001) · `docs/_personal/`(+`.gitignore`) · `.gitignore`의 `LOCAL-*.md` · 사람이 올리는 프로젝트면 `LOCAL-CONTEXT.md` 배포 절 골격. 대기열 파일 `LOCAL-SESSIONS.md`와 확인 목록 `LOCAL-TRACK.md`는 첫 `/design`과 첫 `/build` 마무리가 만든다.
 - GitHub 라벨 + default branch 설정 — 이후 `/design`과 `/build`가 만드는 이슈와 PR이 같은 라벨 체계를 쓴다.
 
 > 리뷰는 `/build`에 내장돼 있고, 단독 실행용 `/review-code`도 따로 있다 — `/init-project`는 둘 다 인식만 확인한다.
