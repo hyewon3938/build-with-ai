@@ -19,6 +19,13 @@
             ],
             "timeout": 10,
             "statusMessage": "파괴 명령 가드"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/scripts/guard-doc-size.mjs"],
+            "timeout": 10,
+            "statusMessage": "지시서 크기 가드"
           }
         ]
       }

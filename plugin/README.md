@@ -1,6 +1,6 @@
 # build-with-ai plugin
 
-이 저장소의 `workflow/` 글들이 설명하는 작업 시스템의 실물. 스킬 10종 + 에이전트 3종 + 가드 훅 2종을 Claude Code 플러그인으로 묶었다.
+이 저장소의 `workflow/` 글들이 설명하는 작업 시스템의 실물. 스킬 10종 + 에이전트 3종 + 가드 훅 3종을 Claude Code 플러그인으로 묶었다.
 
 ## 구성
 
@@ -19,6 +19,7 @@
 | 에이전트 | `scout` / `worker` / `verifier` | 읽기 정찰 / 범위 한정 구현 / 적대적 검증 |
 | 훅 | `guard-secrets` | secrets 노출 명령(트레이스 실행, .env 덤프·소싱 등) 차단 |
 | 훅 | `guard-destructive` | 파괴적 명령(reset --hard, force-push, clean -f 등) 차단 |
+| 훅 | `guard-doc-size` | 커밋에 실리는 `CLAUDE.md`가 20,000자를 넘으면 커밋 차단. 상한은 프로젝트 `.claude/doc-size.json`으로 조정 |
 
 ## 설치 (외부 사용자)
 

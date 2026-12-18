@@ -18,12 +18,11 @@
 - 버그 수정
 - 코드 스타일·네이밍
 - 라이브러리 버전 업 (호환성 이슈 없으면)
-- 마일스톤급 출시·아키텍처 전환 → `docs/project-history.md`
-- 일상 작업 → daily 로그 (gitignored)
+- 위 기준에 못 미치는 기능 출시와 변경 → PR 본문에 무엇을 왜 바꿨는지 적는다
 
 ## 작업 절차
 
-1. `/design`은 설계 문서의 결정 절에 ADR 대상이라고 적고 Context, Decision, Alternatives, Consequences 초안을 함께 둔다.
+1. `/design`은 설계 문서의 결정 절에 ADR 대상이라고 적고, 대안과 고른 이유에 더해 받아들인 단점과 제약을 함께 적는다. `/build`가 이 내용으로 ADR을 쓰므로 초안은 따로 쓰지 않는다.
 2. `/design`은 그 결정을 구현하는 세션의 이슈 본문과 대기열 행에 ADR 작성을 할 일로 넣는다. 번호는 여기서 정하지 않는다.
 3. `/build`는 ADR 파일을 만들 때 다음 번호를 정하고, 파일 `docs/adr/NNNN-<kebab-case-제목>.md`를 같은 PR에 넣는다.
    ```bash
